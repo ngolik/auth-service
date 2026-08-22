@@ -10,6 +10,8 @@ public interface UserService {
 
     UserDTO getUserById(Long id);
 
+    UserDTO getUserByUsername(String username);
+
     UserDTO createUser(UserDTO userDTO);
 
     UserDTO updateUser(Long id, UserDTO userDTO);

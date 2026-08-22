@@ -37,6 +37,13 @@ public class UserServiceImpl implements UserService {
         return userMapper.toDto(user);
     }
 
+    @Override
+    public UserDTO getUserByUsername(String username) {
+        User user = userRepository.findByUsername(username)
+            .orElseThrow(() -> new ResourceNotFoundException("User not found with username " + username));
+        return userMapper.toDto(user);
+    }
+
     @Transactional
     @Override
     public UserDTO createUser(UserDTO userDTO) {
